@@ -106,12 +106,12 @@ IMPROPERS
 ```
 Note that:
 
-1. There are no virtual sites in this molecule
+1. There are no virtual sites in this molecule.
 1. Several atoms are split between more than one bead, like the atom 23, a carbon, half of which
 belongs to the bead 2, with the other half on the bead 4.
-1. The order of the subesection needs to be as follows: "BEADS","VSITES", and then bonded terms ("BONDS, "ANGLES", etc).
+1. The order of the subsections needs to be as follows: "BEADS","VSITES", and then bonded terms ("BONDS, "ANGLES", etc).
 For example, the BONDS section cannot be placed before the BEADS or VSITES sections. VSITES must be placed after BEADS.
-1. It is easy to make the mistake of refering to atoms or beads that are not defined. For instance, our system has 46 atoms. If the BEADS section refers to atom 47, Bartender will crash with an error down the line. Similarly, if, in our example, BONDS, ANGLES, etc., refer to a bead number 12, when we have only 11 beads, the program will crash.
+1. It is easy to make the mistake of referring to atoms or beads that are not defined. For instance, our system has 46 atoms. If the BEADS section refers to atom 47, Bartender will crash with an error down the line. Similarly, if, in our example, BONDS, ANGLES, etc., refer to a bead number 12, when we have only 11 beads, the program will crash.
 
 **NOTE**: We are working in improving the error messages for when these common problems happen.
 
@@ -130,9 +130,9 @@ Note also that the flag is given __before__ the required arguments (geometry and
 
 If you are on a laptop, this run will take a few minutes. Bartender will probably print a few warnings. Some common warnings are:
 
-1. For every dihedral, say between beads 1-2-3-4, the angles 1-2-3 and 2-3-4 need to be present in the input, as lacking those parameters will lead to inestabilities. Furthermore, it is preferable to have them as Restricted Bending Potential (ReB, or type 10 in Gromacs). Bartender will add ReB term for every such angle, and comment the regular harmonic term, if present, printing a warning on each case.
-2. Some of the force constants or RMSDs might be beyond Bartender's thresholds. In that case, Bartender will print an alarm. In many cases, these parameters are still OK, but it's good to check the PNGs for the fits, and to be mindful of the terms affected if you see inestabilities in your CG simulation.
-3. In some cases, a dihedral energy landscape is too compex to be represented by a simple periodic function, and the simple periodic fit fails. Bartender will print a warning in that case. Note that the Ryckaert-Belleman's fit is likely to still work.
+1. For every dihedral, say between beads 1-2-3-4, the angles 1-2-3 and 2-3-4 need to be present in the input, as lacking those parameters will lead to instabilities. Furthermore, it is preferable to have them as Restricted Bending Potential (ReB, or type 10 in Gromacs). Bartender will add ReB term for every such angle, and comment the regular harmonic term, if present, printing a warning on each case.
+2. Some of the force constants or RMSDs might be beyond Bartender's thresholds. In that case, Bartender will print an alarm. In many cases, these parameters are still OK, but it's good to check the PNGs for the fits, and to be mindful of the terms affected if you see instabilities in your CG simulation.
+3. In some cases, a dihedral energy landscape is too complex to be represented by a simple periodic function, and the simple periodic fit fails. Bartender will print a warning in that case. Note that the Ryckaert-Bellemans fit is likely to still work.
 
 In our case, we might see more warnings than normal due to the very short trajectory used.
 
@@ -140,7 +140,7 @@ When Bartender finishes running, it will have generated several files
 
 ### Topology output
 
-The topoloy output from Bartender (i.e., the file to be used for MD simulations) is a Gromacs-formatted itp file containing the fitted parameters and the fit RMSD. The file is called **gmx_out.itp**. For our example, the file is given below. We'll give the file split in pieces, so we can explain each part separately:
+The topology output from Bartender (i.e., the file to be used for MD simulations) is a Gromacs-formatted itp file containing the fitted parameters and the fit RMSD. The file is called **gmx_out.itp**. For our example, the file is given below. We'll give the file split in pieces, so we can explain each part separately:
 
 ```
 [bonds]
@@ -163,8 +163,8 @@ The topoloy output from Bartender (i.e., the file to be used for MD simulations)
   9 10  1      0.306     103471.59 ; rmsd:     1.38
 ```
 
-Bartender uses a simple creterion based on the force constant value of the fitted Hooke function to decide whether a distance
-is represented as an harmonic function ([bonds]) of as a constraint. For the ''intermediate'' cases, the preferred type is used, but the other is gived, commented out. That is the case of the interaction/distance between beads 6 and 7, which are given in the [constraint] section but also --commented out-- in the [bonds] section. Similarly, the 3-5 interaction is given as a bond, but also given as a commented-out constraint. Switching these "borderline" interactions, especially from bonds to constraints, could solve some inestability problems.
+Bartender uses a simple criterion based on the force constant value of the fitted Hooke function to decide whether a distance
+is represented as an harmonic function ([bonds]) of as a constraint. For the ''intermediate'' cases, the preferred type is used, but the other is given, commented out. That is the case of the interaction/distance between beads 6 and 7, which are given in the [constraint] section but also --commented out-- in the [bonds] section. Similarly, the 3-5 interaction is given as a bond, but also given as a commented-out constraint. Switching these "borderline" interactions, especially from bonds to constraints, could solve some instability problems.
 
 ```
 [angles]
@@ -209,7 +209,7 @@ Bartender prefers Restricted Bending potentials (ReB, type 10 in Gromacs, see be
   5     6       11        10     213.76     54.30 ; rmsd:     2.58 
 ```
 
-Even though not ReB angle was requested in the input file, Bartender obtained terms for angles that are involved in dihedrals (see above), whether they were absent, or present but as harmonic angles. Note that these angles can not reach a value of 180, or the corresponding dihedral will become ill-defined, and, the simulation, unstable. Thus, if an angle's equilibrium value appraches that, Bartender will comment it out, print a warning to the file, and displace the equilibrium  back, as well as increase the value of the force constan.
+Even though not ReB angle was requested in the input file, Bartender obtained terms for angles that are involved in dihedrals (see above), whether they were absent, or present but as harmonic angles. Note that these angles can not reach a value of 180, or the corresponding dihedral will become ill-formed, and, the simulation, unstable. Thus, if an angle's equilibrium value approaches that, Bartender will comment it out, print a warning to the file, and displace the equilibrium  back, as well as increase the value of the force constant.
 
 ```
 [dihedrals]
@@ -221,9 +221,9 @@ Even though not ReB angle was requested in the input file, Bartender obtained te
 ;;  7     9       10   11        11     22053.80 4534.87 4460.29 4525.27 4444.57  4300.94 ;; Combined bending-torsion potential. rmsd:     0.76 
 ```
 
-Dihedrals are parametrized as simple periodic (function type 1 in gromacs), Ryckaert-Belleman (type 3 in Gromacs) and Combined bending-torsion potential (type 11, only if the corresponding angles are defined in the input).
+Dihedrals are parametrized as simple periodic (function type 1 in Gromacs), Ryckaert-Bellemans (type 3 in Gromacs) and Combined bending-torsion potential (type 11, only if the corresponding angles are defined in the input).
 
-We have generally seen good results with the Rickaert-Belleman's parameters, as the function is flexible enough to model the complexity of coarse-grained dihedrals, which often "hide" several diffetent atomistic interactions.
+We have generally seen good results with the Rickaert-Bellemans parameters, as the function is flexible enough to model the complexity of coarse-grained dihedrals, which often "hide" several different atomistic interactions.
 
 ```
 ;Improper 
@@ -295,7 +295,7 @@ TER
 END
 ```
 The file is PDB-formatted, and contains the same coordinates as the input geometry.
-Note, however, that the "residue number" column (the 5th column, in this file) contains integars that
+Note, however, that the "residue number" column (the 5th column, in this file) contains integers that
 repeat among different atoms. This field contains the number for the bead to which the corresponding atom belongs
 (or, one of them, if the atom belongs to more than one). Similarly, the second to last field, the temperature-factor
 field, contains numbers that represent the bead to which the atom belongs, interpolated between 0 and 99.
@@ -303,7 +303,7 @@ Several visualization programs (such as VMD and PyMOL) allow you to color atoms 
 Thus, you use the Beads.pdb file to color your molecule so atoms belonging to the same bead appear in the same color.
 
 * Bartender produces a set of images in PNG format, one for each fitted function. If a bond term is fitted to N functions,
-say, Simple periodic and Ryckaert-Bellemansm, for N=2, there will be N PNG files for that term.
+say, Simple periodic and Ryckaert-Bellemans, for N=2, there will be N PNG files for that term.
 
 An example of the file, for the harmonic/Hooke fit of angle 6-7-8 (Angle_Hooke_6-7-8.png) is shown below
 
