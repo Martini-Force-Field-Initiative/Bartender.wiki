@@ -50,12 +50,19 @@ Then you need to download the Bartender repository from Github. Then you should 
 
 ## Bartender use
 
+For a detailed example of Bartender use see [this section](example.md)
+
 The basic use of Bartender is as follows:
 
-`bartender geometry.xyz bartender.inp`
+```
+bartender [FLAGS] geometry.xyz bartender.inp
+```
+
+
+Note that the flags (if used) have to be given before the other two arguments.
 
 _geometry.xyz_ is the molecular structure for the atomistic systems, in the xyz format. PDB and GRO formats are also supported.
-
+If a PDB file is used, it needs to be [correctly formatted](https://www.wwpdb.org/documentation/file-format-content/format33/v3.3.html). There are programs that claim to write PDB files, but don't adhere to the standard. Files produced by those programs may not work with Bartender.
 
 bartender.inp is the Bartender input file.
 
