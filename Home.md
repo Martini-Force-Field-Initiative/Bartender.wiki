@@ -50,7 +50,7 @@ Then you need to download the Bartender repository from Github. Then you should 
 
 ## Bartender use
 
-For a detailed example of Bartender use see [this section](example.md)
+For a detailed example of Bartender use see [this section](https://github.com/Martini-Force-Field-Initiative/Bartender/wiki/example)
 
 The basic use of Bartender is as follows:
 
