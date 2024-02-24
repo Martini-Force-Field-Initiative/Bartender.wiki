@@ -357,7 +357,7 @@ Note that the units are given as kJ/mol vs Angstroms (for bond length terms) or 
 1. gochem.inp is the input for xtb built by Bartender
 1. gochem.out contains the output from xtb. This is the file to check if 
 Bartender complains of not being able to produce a trajectory (`panic: Failed produce a readable XTB QM-MD trajectory open xtb.trj: no such file or directory`). It will often be found that xtb did not run (e.g., for not being installed properly).
-1. xtb.trj is the trajectory, the file that Bartender actually use for the rest of the process
+1. xtb.trj is the trajectory, the file that Bartender actually uses for the rest of the process
 
 
 
