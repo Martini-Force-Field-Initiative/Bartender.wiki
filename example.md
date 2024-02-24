@@ -55,7 +55,7 @@ H -0.557 1.470 -0.380
 H -2.869 0.772 0.141
 ```
 
-The Bartender input file, which we will call **Bartender.inp** is:
+The Bartender input file, which we will call **bartender.inp** is:
 
 ```
 BEADS
