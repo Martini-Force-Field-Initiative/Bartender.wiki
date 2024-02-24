@@ -194,7 +194,7 @@ is represented as an harmonic function ([bonds]) of as a constraint. For the ''i
 By default, Bartender uses Hooke terms for angles. Still, it attempts to also fit Harmonic-cos (function type 2 in Gromacs),
 which are given commented.
 For angles that are involved in a dihedral (for instance, the angle 1-2-3 and 2-3-4 are involved in the dihedral 1-2-3-4),
-Bartender prefers Restricted Bending potentials (ReB, type 10 in Gromacs, see below), but will still write the Hooke terms, commented out. This is the case of angles 5-6-11, 7-9-10 and 9-10-11.
+Bartender prefers Restricted Bending potentials (ReB, type 10 in Gromacs, see below), but, if Hooke terms were requested, it will also write them, commented out. This is the case of angles 5-6-11, 7-9-10 and 9-10-11.
 
 ```
 [angles]
