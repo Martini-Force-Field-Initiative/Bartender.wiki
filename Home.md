@@ -62,7 +62,7 @@ bartender [FLAGS] geometry.xyz bartender.inp
 Note that the flags (if used) have to be given before the other two arguments.
 
 _geometry.xyz_ is the molecular structure for the atomistic systems, in the xyz format. PDB and GRO formats are also supported.
-If a PDB file is used, it needs to be [correctly formatted](https://www.wwpdb.org/documentation/file-format-content/format33/v3.3.html). There are programs that claim to write PDB files, but don't adhere to the standard. Files produced by those programs may not work with Bartender.
+If a PDB file is used, it needs to be [correctly formatted](https://www.wwpdb.org/documentation/file-format-content/format33/v3.3.html). There are programs that claim to write PDB files, but don't adhere to the standard. Files produced by those programs maight not work with Bartender.
 
 bartender.inp is the Bartender input file.
 
@@ -114,6 +114,7 @@ DIHEDRALS
 IMPROPERS  
 3,2,1,4
 ```
+When there are many terms to parametrize, be careful not to include beads that are not defined (which causes Bartender to crash) and to define correctly define the terms you want (terms wrongly defined could be obtained by Bartender with no obvious issue, only to produce unstable, or, worse, just wrong simulations). 
 
 ## How Bartender works
 
