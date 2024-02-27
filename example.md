@@ -302,6 +302,10 @@ field, contains numbers that represent the bead to which the atom belongs, inter
 Several visualization programs (such as VMD and PyMOL) allow you to color atoms by their temperature factors.
 Thus, you use the Beads.pdb file to color your molecule so atoms belonging to the same bead appear in the same color.
 
+An example of our molecule visualized in that way is given below:
+
+![beads](graphics/beads.png)
+
 * Bartender produces a set of images in PNG format, one for each fitted function. If a bond term is fitted to N functions,
 say, Simple periodic and Ryckaert-Bellemans, for N=2, there will be N PNG files for that term.
 
