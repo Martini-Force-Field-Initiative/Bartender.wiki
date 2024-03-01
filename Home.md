@@ -116,6 +116,11 @@ IMPROPERS  
 ```
 When there are many terms to parametrize, be careful not to include beads that are not defined (which causes Bartender to crash) and to define correctly define the terms you want (terms wrongly defined could be obtained by Bartender with no obvious issue, only to produce unstable, or, worse, just wrong simulations). 
 
+A word of caution is advised at this points: While Bartender will always produce an itp using the input data, the stability of the model is highly dependent on the mapping the user defines. One example where this is problematic is for large and/or rigid molecules. Due to the rigidity of the molecule, many if not all of the bonds will actually be constraints. Too many constraints within a CG model may lead to crashes due to instability. The solution in this case is to use virtual sites, eliminating many of the problematic/conflicting bonded parameters. 
+
+A second issue which requires an alert is the definition of dihedrals passing through angles that can reach either 0 or 180 degrees. This is a known source of model instability and frequent crashes. In cases where one can define the dihedral using other beads whose angles are farther away from these two extremes, this preferred.
+In cases where there is no other option, two approaches can be followed: 1) checking the dihedral to see if it really is necessary as many dihedrals have such low force constants that for all intents and purposes, they are free rotors and can be ignored and 2) adjusting the angles, even worsening the fit to reference data, by pushing them away from 0/180 deg, increasing their force constant and setting the angle type to 10. By definition, Bartender will try to conserve all the parameters provided in the input and use approach number 2. The user should carefully think about the best possible mapping within the Martini parameterization rules to avoid this scenario.
+
 ## How Bartender works
 
 In few words, Bartender will prepare and run a semiempirical QM or a classical 
