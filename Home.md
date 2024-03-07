@@ -145,7 +145,7 @@ Some of the most commonly used flags are listed and discussed briefly below
 standard output and the standard error. The default _1_ should suffice in most cases.
 1. `-removeanharmonic` Attempts to remove anharmonicities from the initial frequencies histograms. This can be useful in cases where the distribution is multimodal and has several high energy points which may shift the equilibrium value. While it is not to be used as a default setting, it may be required in tricky cases, particularly angles with soft potentials.
 1. `-histcutoff X`  Where X>0 and X<1. Removes from the frequency histogram any bin with frequency less than X times the frequency of the most populated bin. This is also to allow bartender to better fit a particular distribution, and not to be used as default. It was tested on some systems and, for some bonds and angles, it produced good enough values while discarding less points that the -removeAnharmonic flag.
-1. `-solvent` Set a dielectric constant which is compatible with the solvent required for the simulation. A table containing the tabulated values for different solvents is given in the XTB documentation (https://xtb-docs.readthedocs.io/en/latest/CENSO_docs/censo_solvation.html).
+1. `-solvent` Set a dielectric constant which is compatible with the solvent required for the simulation. Common values are 80 (water), 21 (acetone) and 10 (octanol). 
 1. `-owntraj trajfile` Causes Bartender to use the trajectory in  _trajfile_ instead of running a simulation. Supported formats are multi-PDB, multi-XYZ, DCD (NAMD) and XTC.
 1. `-method METHOD` Defines the method to be used for the MD simulation. *METHOD* can be *GFN0* *GFNFF*  or *GFN2* (default).
 1. `-time X` The simulation time for the MD, in ps. Must be an integer.
