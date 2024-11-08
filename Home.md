@@ -25,7 +25,7 @@ data to inform those decision.
 
 ### Binary installation
 
-This is the easiest and recommended way to install Bartenderl. As of now, it is only
+This is the easiest and recommended way to install Bartender. As of now, it is only
 available for Linux.
 
 Simply download the binary, uncompress it in the directory where you want the program installed
@@ -38,7 +38,7 @@ Compiling Bartender from source is not difficult, assuming you have the Go toolc
 If you do not require XTC trajectory format support,
 Bartender does not contain non-Go code (except for a couple of helper Python and shell scripts), so you should be able to compile it with:
 
-`go install github.com/rmera/bartender`
+`go install github.com/Martini-Force-Field-Initiative/Bartender`
 
 In addition, you will need to install the [xtb](https://github.com/grimme-lab/xtb) program.
 
