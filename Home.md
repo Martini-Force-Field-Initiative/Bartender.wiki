@@ -1,6 +1,6 @@
 # Bartender Wiki
 
-Bartender is a program that helps with the parametrization of molecules for the
+Bartender is a program that helps with the parametrization of small molecules for the
 Martini 3 coarse-grained forcefield. Given an atomistic molecular structure 
 (in XYZ, PDB or GRO format) and an input file, it will generate bonded parameters
 for the Martini 3 representation of the given molecule.
@@ -62,7 +62,7 @@ bartender [FLAGS] geometry.xyz bartender.inp
 Note that the flags (if used) have to be given before the other two arguments.
 
 _geometry.xyz_ is the molecular structure for the atomistic systems, in the xyz format. PDB and GRO formats are also supported.
-If a PDB file is used, it needs to be [correctly formatted](https://www.wwpdb.org/documentation/file-format-content/format33/v3.3.html). There are programs that claim to write PDB files, but don't adhere to the standard. Files produced by those programs maight not work with Bartender.
+If a PDB file is used, it needs to be [correctly formatted](https://www.wwpdb.org/documentation/file-format-content/format33/v3.3.html). There are programs that claim to write PDB files, but don't adhere to the standard. Files produced by those programs might not work with Bartender. In those cases, it is easy to manually convert those files to the simple XYZ format by copying and pasting the relevant columns.
 
 bartender.inp is the Bartender input file.
 
@@ -114,7 +114,7 @@ DIHEDRALS
 IMPROPERS  
 3,2,1,4
 ```
-When there are many terms to parametrize, be careful not to include beads that are not defined (which causes Bartender to crash) and to define correctly define the terms you want (terms wrongly defined could be obtained by Bartender with no obvious issue, only to produce unstable, or, worse, just wrong simulations). 
+When there are many terms to parametrize, be careful not to include beads that are not defined (which causes Bartender to crash) and to define correctly define the terms you want (terms wrongly defined could be obtained by Bartender with no obvious issue, only to produce unstable, or, worse, just wrong simulations). Note that Bartender expect every line of the file to have information, or a comment. Empty lines will cause an error, just as an ill-formatted line would.
 
 A word of caution is advised at this point: While Bartender will always produce an itp using the input data, the stability of the model is highly dependent on the mapping the user defines. One example where this is problematic is for large and/or rigid molecules. Due to the rigidity of the molecule, many if not all of the bonds will actually be constraints. Too many constraints within a CG model may lead to crashes due to instability. The solution in this case is to use virtual sites, eliminating many of the problematic/conflicting bonded parameters. 
 
