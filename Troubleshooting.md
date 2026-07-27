@@ -2,7 +2,7 @@ If your Bartender run crashes, please check the following
 
 ## Simple checks
 
-1. Of course, the correctness of both the geometry file and the input. Some programs produce versions of some files, like PDB or even XYZ that don't actually follow the correct format for those files. That might cause problems in Bartender runs.
+1. Check the correctness of both the geometry file and the input. Some programs produce versions of some files, like PDB or even XYZ that don't actually follow the correct format for those files. That might cause problems in Bartender runs.
 
 1. Is the charge of the molecule correct? By default, Bartender assumes neutrality. If your system is charged, you need to specify the total charge with the options '-c'
 
