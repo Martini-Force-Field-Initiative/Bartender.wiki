@@ -1,0 +1,24 @@
+If your Bartender run crashes, please check the following
+
+## Simple checks
+
+* Of course, the correctness of both the geometry file and the input. Some programs produce versions of some files, like PDB or even XYZ that don't actually follow the correct format for those files. That might cause problems in Bartender runs.
+
+* Is the charge of the molecule correct? By default, Bartender assumes neutrality. If your system is charged, you need to specify the total charge with the options '-c'
+
+* In Bartender, all the flags/options need to be given _before_ the geometry and input. Flags given after the geometry/input will be ignored.
+Unfortunately, this will often _not_ cause a crash, but just silently run something different from what the user wanted.
+
+
+## Complex checks
+
+Bartender uses the [xtb program](https://github.com/grimme-lab/xtb) to run a QM-MD simulation. The resulting trajectory is analyzed to obtain bonded parameters. 
+
+### If Bartender crashes straight away after invoked, it means that the simulation did not run. If the input files and flags are correct, a likely cause is an issues with the xtb run. Check the gochem.out file, which contains the output of that run. 
+
+* A likely cause is a problem with the xtb installation, possibly involving shell variables such as PATH.
+In that case, gochem.out will likely be empty. 
+
+* If xtb crashes mid-run, there might be something wrong with the initial geometry/charge, or the system might be too large/complex. The file xtb.trj can be renamed to xtb.xyz and analyzed with any suitable program like PyMOL or VMD. 
+
+### If Bartender takes a long time to crash, the simulation might have been completed (check gochem.out) and the analysis might have somehow failed. Check that the input file is correct and look at the xtb.trj file. If it's all correct, there might be a bug in the program, so please fill an issue or contact the developer.
