@@ -19,7 +19,13 @@ Bartender uses the [xtb program](https://github.com/grimme-lab/xtb) to run a QM-
 If Bartender crashes straight away after invoked, it means that the simulation did not run. If the input files and flags are correct, a likely cause is an issues with the xtb run. Check the gochem.out file, which contains the output of that run. 
 
 * A likely cause is a problem with the xtb installation, possibly involving shell variables such as PATH.
-In that case, gochem.out will likely be empty. 
+In that case, gochem.out will likely be empty. Check your xtb installation by issuing the following command:
+
+```
+xtb -h
+```
+
+Which should produce the xtb help output. If it does not, there is an issue with the installation.
 
 * If xtb crashes mid-run, there might be something wrong with the initial geometry/charge, or the system might be too large/complex. The file xtb.trj can be renamed to xtb.xyz and analyzed with any suitable program like PyMOL or VMD. 
 
